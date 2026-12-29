@@ -61,9 +61,9 @@ h4 {
 }
 
 /* Heading colors match the card borders */
-#urgent-title   { color: var(--color-urgent); }
-#checkup-title  { color: var(--color-checkup); }
-#followup-title { color: var(--color-followup); }
+.category__title--urgent   { color: var(--color-urgent); }
+.category__title--checkup  { color: var(--color-checkup); }
+.category__title--followup { color: var(--color-followup); }
 
 .category + .category {
   margin-top: var(--space-lg);
