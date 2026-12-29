@@ -1,0 +1,188 @@
+:root {
+  /* Colors */
+  --color-bg: #f3f6f8;
+  --color-surface: #ffffff;
+  --color-panel: #e8f0f3;
+  --color-header: #0f4c5c;
+  --color-on-header: #ffffff;
+  --color-text: #17232b;
+  --color-muted: #46565f;
+  --color-border: #b9c9d1;
+  /* Status colors are dark enough to work as text on white */
+  --color-checkup: #1d4ed8;
+  --color-followup: #b45309;
+  --color-urgent: #b91c1c;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+
+  /* Shape, depth, layout */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --shadow-card: 0 2px 8px rgb(15 76 92 / 0.12);
+  --border-accent: 0.375rem;
+  --max-width: 72rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+h2 {
+  margin-bottom: var(--space-md);
+  font-size: 1.25rem;
+}
+
+h3 {
+  margin-bottom: var(--space-sm);
+  font-size: 1.125rem;
+}
+
+h4 {
+  font-size: 1.0625rem;
+}
+
+/* Heading colors match the card borders */
+#urgent-title   { color: var(--color-urgent); }
+#checkup-title  { color: var(--color-checkup); }
+#followup-title { color: var(--color-followup); }
+
+.category + .category {
+  margin-top: var(--space-lg);
+}
+
+ul[role="list"] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Off screen until it receives keyboard focus */
+.skip-link {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  z-index: 1;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-checkup);
+  outline-offset: 2px;
+}
+
+.app-header {
+  background: var(--color-header);
+  color: var(--color-on-header);
+  padding: var(--space-lg) var(--space-md);
+}
+
+/* The bar spans the screen; its content lines up with the dashboard */
+.app-header__inner {
+  max-width: calc(var(--max-width) - 2 * var(--space-md));
+  margin-inline: auto;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.dashboard {
+  display: grid;
+  /* minmax(0, ...) stops long content from forcing columns wider */
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-xl);
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding: var(--space-xl) var(--space-md);
+}
+
+/* Cards reflow to fit the column without extra breakpoints */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-md);
+}
+
+.card {
+  height: 100%;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-surface);
+  border-left: var(--border-accent) solid var(--accent);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+/* Each type sets only the border color */
+.checkup  { --accent: var(--color-checkup); }
+.followup { --accent: var(--color-followup); }
+.urgent   { --accent: var(--color-urgent); }
+
+.card__specialty {
+  color: var(--color-muted);
+}
+
+.card__date {
+  margin-top: var(--space-sm);
+  font-weight: 600;
+}
+
+.notifications {
+  padding: var(--space-lg);
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.notification {
+  padding-block: var(--space-md);
+}
+
+.notification + .notification {
+  border-top: 1px solid var(--color-border);
+}
+
+.notification:last-child {
+  padding-bottom: 0;
+}
+
+.notification__time {
+  margin-top: var(--space-sm);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 768px) {
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: var(--space-lg);
+  }
+}
